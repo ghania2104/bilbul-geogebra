@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Belajar | BilBul Geo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+  <header class="bg-indigo-700 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-6 py-5">
+      <a href="dashboard.html" class="text-sm text-indigo-200 hover:text-white">
+        ← Kembali ke Dashboard
+      </a>
+      <h1 class="text-2xl font-bold mt-3">Hasil Belajar</h1>
+      <p class="text-indigo-100 mt-1">
+        Pantau perkembangan belajarmu pada materi bilangan bulat.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 py-8">
+
+    <section class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+      <h2 class="text-lg font-bold mb-2">Ringkasan Pembelajaran</h2>
+      <p class="text-sm text-slate-500">
+        Berikut merupakan rekap hasil dari setiap tahapan pembelajaran.
+      </p>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-5 mb-7">
+
+      <div class="bg-white rounded-2xl shadow-sm p-6">
+        <div class="text-3xl mb-3">📝</div>
+        <h3 class="font-bold">Tes Awal</h3>
+        <p class="text-sm text-slate-500 mt-1">Kemampuan sebelum belajar</p>
+        <p id="pretestScore" class="text-3xl font-bold text-indigo-700 mt-4">—</p>
+        <p id="pretestStatus" class="text-xs text-slate-400 mt-1">Belum ada data tersimpan</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm p-6">
+        <div class="text-3xl mb-3">📚</div>
+        <h3 class="font-bold">Latihan</h3>
+        <p class="text-sm text-slate-500 mt-1">Hasil latihan bertahap</p>
+        <p id="practiceScore" class="text-3xl font-bold text-indigo-700 mt-4">—</p>
+        <p id="practiceStatus" class="text-xs text-slate-400 mt-1">Belum ada data tersimpan</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm p-6">
+        <div class="text-3xl mb-3">🏆</div>
+        <h3 class="font-bold">Kuis Akhir</h3>
+        <p class="text-sm text-slate-500 mt-1">Kemampuan setelah belajar</p>
+        <p id="quizScore" class="text-3xl font-bold text-indigo-700 mt-4">—</p>
+        <p id="quizStatus" class="text-xs text-slate-400 mt-1">Belum ada data tersimpan</p>
+      </div>
+
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm p-6 mb-6">
+      <h2 class="text-lg font-bold mb-5">Perkembangan Belajar</h2>
+
+      <div class="space-y-5">
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span>Tes Awal</span>
+            <span id="pretestLabel">Belum tersedia</span>
+          </div>
+          <div class="w-full bg-slate-100 h-3 rounded-full">
+            <div id="pretestBar" class="bg-blue-500 h-3 rounded-full" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span>Latihan</span>
+            <span id="practiceLabel">Belum tersedia</span>
+          </div>
+          <div class="w-full bg-slate-100 h-3 rounded-full">
+            <div id="practiceBar" class="bg-amber-500 h-3 rounded-full" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-sm mb-2">
+            <span>Kuis Akhir</span>
+            <span id="quizLabel">Belum tersedia</span>
+          </div>
+          <div class="w-full bg-slate-100 h-3 rounded-full">
+            <div id="quizBar" class="bg-green-500 h-3 rounded-full" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-xs text-slate-400 mt-6">
+        Data perkembangan akan ditampilkan setelah setiap tahapan terhubung
+        dengan sistem penyimpanan hasil belajar.
+      </p>
+    </section>
+
+    <section class="bg-indigo-50 rounded-2xl p-6">
+      <h2 class="font-bold text-indigo-800">Terus Semangat Belajar! 🌟</h2>
+      <p class="text-sm text-indigo-700 mt-2">
+        Pelajari kembali materi bilangan bulat dan kerjakan latihan
+        untuk meningkatkan pemahaman konsep matematis.
+      </p>
+      <a href="materi/index.html"
+        class="inline-block mt-5 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-xl font-semibold text-sm">
+        Pelajari Materi
+      </a>
+    </section>
+
+  </main>
+
+</body>
+</html>
+

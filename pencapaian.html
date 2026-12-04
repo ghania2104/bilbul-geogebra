@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pencapaian | BilBul Geo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+  <header class="bg-indigo-700 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-6 py-5">
+      <a href="dashboard.html" class="text-sm text-indigo-200 hover:text-white">
+        ← Kembali ke Dashboard
+      </a>
+      <h1 class="text-2xl font-bold mt-3">Pencapaian Belajar</h1>
+      <p class="text-indigo-100 mt-1">
+        Kumpulkan lencana melalui perjalanan belajarmu!
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 py-8">
+
+    <section class="bg-white rounded-2xl shadow-sm p-6 mb-7">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold">Koleksi Lencanamu 🌟</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Selesaikan setiap tahapan untuk memperoleh lencana.
+          </p>
+        </div>
+
+        <div class="bg-indigo-50 rounded-xl px-5 py-3">
+          <p class="text-sm text-indigo-700">Lencana diperoleh</p>
+          <p class="text-2xl font-bold text-indigo-700">
+            <span id="earnedCount">0</span> / 6
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div id="badge1" class="bg-white rounded-2xl shadow-sm p-6 text-center">
+        <div class="text-5xl mb-4">🌱</div>
+        <h3 class="font-bold">Langkah Pertama</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Menyelesaikan tes awal.
+        </p>
+        <span class="badgeStatus inline-block mt-5 text-xs bg-slate-100 text-slate-500 px-4 py-2 rounded-full">
+          Belum diperoleh
+        </span>
+      </div>
+
+      <div id="badge2" class="bg-white rounded-2xl shadow-sm p-6 text-center">
+        <div class="text-5xl mb-4">📖</div>
+        <h3 class="font-bold">Penjelajah Materi</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Menyelesaikan pembelajaran materi.
+        </p>
+        <span class="badgeStatus inline-block mt-5 text-xs bg-slate-100 text-slate-500 px-4 py-2 rounded-full">
+          Belum diperoleh
+        </span>
+      </div>
+
+      <div id="badge3" class="bg-white rounded-2xl shadow-sm p-6 text-center">
+        <div class="text-5xl mb-4">✏️</div>
+        <h3 class="font-bold">Rajin Berlatih</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Menyelesaikan latihan bertahap.
+        </p>
+        <span class="badgeStatus inline-block mt-5 text-xs bg-slate-100 text-slate-500 px-4 py-2 rounded-full">
+          Belum diperoleh
+        </span>
+      </div>
+
+      <div id="badge4" class="bg-white rounded-2xl shadow-sm p-6 text-center">
+        <div class="text-5xl mb-4">🎯</div>
+        <h3 class="font-bold">Pejuang Kuis</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Menyelesaikan kuis akhir.
+        </p>
+        <span class="badgeStatus inline-block mt-5 text-xs bg-slate-100 text-slate-500 px-4 py-2 rounded-full">
+          Belum diperoleh
+        </span>
+      </div>
+
+      <div id="badge5" class="bg-white rounded-2xl shadow-sm p-6 text-center">
+        <div class="text-5xl mb-4">⭐</div>
+        <h3 class="font-bold">Pemahaman Baik</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Memperoleh nilai kuis minimal 80.
+        </p>
+        <span class="badgeStatus inline-block mt-5 text-xs bg-slate-100 text-slate-500 px-4 py-2 rounded-full">
+          Belum diperoleh
+        </span>
+      </div>
+
+      <div id="badge6" class="bg-white rounded-2xl shadow-sm p-6 text-center">
+        <div class="text-5xl mb-4">🏆</div>
+        <h3 class="font-bold">Master Bilangan Bulat</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Memperoleh nilai kuis 100.
+        </p>
+        <span class="badgeStatus inline-block mt-5 text-xs bg-slate-100 text-slate-500 px-4 py-2 rounded-full">
+          Belum diperoleh
+        </span>
+      </div>
+
+    </section>
+
+    <section class="bg-indigo-50 rounded-2xl p-6 mt-7">
+      <h2 class="font-bold text-indigo-800">Terus Berusaha! 💪</h2>
+      <p class="text-sm text-indigo-700 mt-2">
+        Setiap langkah kecil dalam belajar adalah sebuah pencapaian.
+        Teruslah berlatih dan tingkatkan pemahamanmu tentang bilangan bulat.
+      </p>
+      <a href="materi/index.html"
+        class="inline-block mt-5 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-3 rounded-xl font-semibold text-sm">
+        Kembali Belajar
+      </a>
+    </section>
+
+  </main>
+
+  <script>
+    // Tampilan awal: semua lencana belum diperoleh.
+    // Status otomatis akan dihubungkan ke database pada tahap berikutnya.
+    const badges = document.querySelectorAll(".badgeStatus");
+
+    document.getElementById("earnedCount").textContent = "0";
+  </script>
+
+</body>
+</html>
+
