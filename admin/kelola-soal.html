@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Soal | BilBul Geo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+  <header class="bg-indigo-950 text-white px-6 py-5">
+    <div class="max-w-6xl mx-auto">
+      <a href="index.html" class="text-sm text-indigo-200">← Dashboard Guru</a>
+      <h1 class="text-2xl font-bold mt-3">Kelola Soal</h1>
+      <p class="text-indigo-200 text-sm mt-1">
+        Tambahkan, edit, dan kelola soal bilangan bulat.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-5 md:p-8">
+
+    <section class="bg-white rounded-2xl shadow-sm p-6 mb-7">
+      <h2 class="text-lg font-bold mb-5" id="formTitle">Tambah Soal Baru</h2>
+
+      <form id="questionForm" class="space-y-5">
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Tahapan Soal</label>
+          <select id="stage" class="w-full border rounded-xl p-3" required>
+            <option value="Tes Awal">Tes Awal</option>
+            <option value="Latihan Tahap 1">Latihan Tahap 1</option>
+            <option value="Latihan Tahap 2">Latihan Tahap 2</option>
+            <option value="Latihan Tahap 3">Latihan Tahap 3</option>
+            <option value="Latihan Tahap 4">Latihan Tahap 4</option>
+            <option value="Kuis Akhir">Kuis Akhir</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Pertanyaan</label>
+          <textarea id="question" rows="3"
+            class="w-full border rounded-xl p-3"
+            placeholder="Tuliskan pertanyaan di sini..."
+            required></textarea>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold mb-2">Pilihan A</label>
+            <input id="optionA" class="w-full border rounded-xl p-3" required>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Pilihan B</label>
+            <input id="optionB" class="w-full border rounded-xl p-3" required>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Pilihan C</label>
+            <input id="optionC" class="w-full border rounded-xl p-3" required>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-2">Pilihan D</label>
+            <input id="optionD" class="w-full border rounded-xl p-3" required>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Kunci Jawaban</label>
+          <select id="answer" class="w-full border rounded-xl p-3" required>
+            <option value="0">A</option>
+            <option value="1">B</option>
+            <option value="2">C</option>
+            <option value="3">D</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold mb-2">Pembahasan</label>
+          <textarea id="explanation" rows="3"
+            class="w-full border rounded-xl p-3"
+            placeholder="Tuliskan penjelasan jawaban..."
+            required></textarea>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <button type="submit" id="saveButton"
+            class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-semibold">
+            Simpan Soal
+          </button>
+
+          <button type="button" id="cancelButton"
+            class="hidden bg-slate-200 px-6 py-3 rounded-xl font-semibold">
+            Batal Edit
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm p-6">
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <h2 class="text-lg font-bold">Daftar Soal</h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Soal yang sudah ditambahkan.
+          </p>
+        </div>
+        <span class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-xl text-sm font-semibold">
+          Total: <span id="totalQuestions">0</span> soal
+        </span>
+      </div>
+
+      <div id="questionList" class="space-y-4"></div>
+
+      <p id="emptyMessage" class="text-center text-slate-400 py-10">
+        Belum ada soal. Silakan tambahkan soal baru.
+      </p>
+    </section>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = "bilbul_geo_teacher_questions";
+
+    let questions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let editingId = null;
+
+    const form = document.getElementById("questionForm");
+
+    function saveStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
+    }
+
+    function renderQuestions() {
+      const list = document.getElementById("questionList");
+      list.innerHTML = "";
+
+      document.getElementById("totalQuestions").textContent = questions.length;
+      document.getElementById("emptyMessage").classList.toggle(
+        "hidden", questions.length > 0
+      );
+
+      questions.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "border border-slate-200 rounded-xl p-5";
+
+        const title = document.createElement("h3");
+        title.className = "font-bold";
+        title.textContent = item.question;
+
+        const stage = document.createElement("p");
+        stage.className = "text-xs text-indigo-600 font-semibold mt-2";
+        stage.textContent = item.stage;
+
+        const options = document.createElement("div");
+        options.className = "grid sm:grid-cols-2 gap-2 mt-4 text-sm";
+
+        item.options.forEach((option, index) => {
+          const p = document.createElement("p");
+          p.className = "bg-slate-50 rounded-lg p-3";
+          p.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+          if (index === item.answer) {
+            p.classList.add("text-green-700", "font-bold");
+          }
+          options.appendChild(p);
+        });
+
+        const explanation = document.createElement("p");
+        explanation.className = "text-sm text-slate-500 mt-4";
+        explanation.textContent = "Pembahasan: " + item.explanation;
+
+        const actions = document.createElement("div");
+        actions.className = "flex gap-3 mt-5";
+
+        const editButton = document.createElement("button");
+        editButton.textContent = "Edit";
+        editButton.className =
+          "bg-amber-100 text-amber-800 px-4 py-2 rounded-lg text-sm font-semibold";
+        editButton.onclick = () => editQuestion(item.id);
+
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Hapus";
+        deleteButton.className =
+          "bg-red-100 text-red-700 px-4 py-2 rounded-lg text-sm font-semibold";
+        deleteButton.onclick = () => deleteQuestion(item.id);
+
+        actions.append(editButton, deleteButton);
+        card.append(stage, title, options, explanation, actions);
+        list.appendChild(card);
+      });
+    }
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const item = {
+        id: editingId || Date.now().toString(),
+        stage: document.getElementById("stage").value,
+        question: document.getElementById("question").value.trim(),
+        options: [
+          document.getElementById("optionA").value.trim(),
+          document.getElementById("optionB").value.trim(),
+          document.getElementById("optionC").value.trim(),
+          document.getElementById("optionD").value.trim()
+        ],
+        answer: Number(document.getElementById("answer").value),
+        explanation: document.getElementById("explanation").value.trim()
+      };
+
+      if (editingId) {
+        questions = questions.map(q => q.id === editingId ? item : q);
+      } else {
+        questions.push(item);
+      }
+
+      saveStorage();
+      resetForm();
+      renderQuestions();
+    });
+
+    function editQuestion(id) {
+      const item = questions.find(q => q.id === id);
+      if (!item) return;
+
+      editingId = id;
+
+      document.getElementById("stage").value = item.stage;
+      document.getElementById("question").value = item.question;
+      document.getElementById("optionA").value = item.options[0];
+      document.getElementById("optionB").value = item.options[1];
+      document.getElementById("optionC").value = item.options[2];
+      document.getElementById("optionD").value = item.options[3];
+      document.getElementById("answer").value = item.answer;
+      document.getElementById("explanation").value = item.explanation;
+
+      document.getElementById("formTitle").textContent = "Edit Soal";
+      document.getElementById("saveButton").textContent = "Simpan Perubahan";
+      document.getElementById("cancelButton").classList.remove("hidden");
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteQuestion(id) {
+      if (!confirm("Apakah kamu yakin ingin menghapus soal ini?")) return;
+
+      questions = questions.filter(q => q.id !== id);
+      saveStorage();
+      renderQuestions();
+
+      if (editingId === id) resetForm();
+    }
+
+    function resetForm() {
+      form.reset();
+      editingId = null;
+
+      document.getElementById("formTitle").textContent = "Tambah Soal Baru";
+      document.getElementById("saveButton").textContent = "Simpan Soal";
+      document.getElementById("cancelButton").classList.add("hidden");
+    }
+
+    document.getElementById("cancelButton").addEventListener("click", resetForm);
+
+    renderQuestions();
+  </script>
+
+</body>
+</html>
+

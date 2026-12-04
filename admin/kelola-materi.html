@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Materi | BilBul Geo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+<header class="bg-indigo-950 text-white px-6 py-6">
+  <div class="max-w-6xl mx-auto">
+    <a href="index.html" class="text-sm text-indigo-200 hover:text-white">
+      ← Kembali ke Dashboard Guru
+    </a>
+    <h1 class="text-2xl font-bold mt-4">Kelola Materi Pembelajaran</h1>
+    <p class="text-indigo-200 text-sm mt-2">
+      Pengelolaan materi Bilangan Bulat untuk siswa kelas VII.
+    </p>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto p-6">
+
+  <section class="bg-indigo-50 border border-indigo-100 rounded-2xl p-5 mb-6">
+    <h2 class="font-bold text-indigo-950">📚 Pengelolaan Materi Bilangan Bulat</h2>
+    <p class="text-sm text-indigo-800 mt-2">
+      Guru dapat menambahkan, mengubah, dan menghapus materi pembelajaran.
+      Materi yang disusun di sini nantinya dapat ditampilkan pada halaman siswa.
+    </p>
+  </section>
+
+  <section class="bg-white rounded-2xl p-6 shadow-sm mb-8">
+    <h2 id="judulForm" class="text-lg font-bold mb-5">Tambah Materi Baru</h2>
+
+    <form id="formMateri" class="space-y-4">
+      <input type="hidden" id="materiId">
+
+      <div>
+        <label for="judul" class="block text-sm font-semibold mb-2">
+          Judul Materi
+        </label>
+        <input id="judul" type="text" required
+          placeholder="Contoh: Mengenal Bilangan Bulat"
+          class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-indigo-400">
+      </div>
+
+      <div>
+        <label for="submateri" class="block text-sm font-semibold mb-2">
+          Kelompok Materi
+        </label>
+        <select id="submateri" required
+          class="w-full border border-slate-200 rounded-xl p-3 bg-white">
+          <option value="">Pilih kelompok materi</option>
+          <option value="1">1. Mengenal Bilangan Bulat</option>
+          <option value="2">2. Membandingkan Bilangan Bulat</option>
+          <option value="3">3. Penjumlahan Bilangan Bulat</option>
+          <option value="4">4. Pengurangan Bilangan Bulat</option>
+          <option value="5">5. Perkalian Bilangan Bulat</option>
+          <option value="6">6. Pembagian Bilangan Bulat</option>
+          <option value="7">7. Operasi Campuran Bilangan Bulat</option>
+          <option value="8">8. Faktor dan Kelipatan Bilangan Bulat</option>
+          <option value="9">9. Penerapan Bilangan Bulat</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="deskripsi" class="block text-sm font-semibold mb-2">
+          Deskripsi Materi
+        </label>
+        <textarea id="deskripsi" rows="3" required
+          placeholder="Tuliskan gambaran singkat materi..."
+          class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+      </div>
+
+      <div>
+        <label for="isi" class="block text-sm font-semibold mb-2">
+          Isi Materi
+        </label>
+        <textarea id="isi" rows="8" required
+          placeholder="Tuliskan penjelasan, contoh, dan pembahasan materi..."
+          class="w-full border border-slate-200 rounded-xl p-3 outline-none focus:ring-2 focus:ring-indigo-400"></textarea>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button type="submit" id="tombolSimpan"
+          class="bg-indigo-700 hover:bg-indigo-800 text-white rounded-xl px-6 py-3 font-semibold">
+          Simpan Materi
+        </button>
+
+        <button type="button" id="tombolBatal" hidden
+          class="bg-slate-200 hover:bg-slate-300 rounded-xl px-6 py-3 font-semibold">
+          Batal Edit
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="bg-white rounded-2xl p-6 shadow-sm">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+      <div>
+        <h2 class="text-lg font-bold">Daftar Materi</h2>
+        <p class="text-sm text-slate-500 mt-1">
+          Materi yang telah ditambahkan guru.
+        </p>
+      </div>
+      <span id="jumlahMateri"
+        class="bg-indigo-50 text-indigo-700 rounded-xl px-4 py-2 text-sm font-semibold">
+        0 Materi
+      </span>
+    </div>
+
+    <div id="daftarMateri" class="space-y-4">
+      <p class="text-center text-slate-400 py-8">
+        Belum ada materi. Silakan tambahkan materi baru.
+      </p>
+    </div>
+  </section>
+
+  <footer class="text-center text-xs text-slate-400 py-8">
+    BilBul Geo — Media Pembelajaran Matematika Bilangan Bulat
+  </footer>
+
+</main>
+
+<script>
+  const KUNCI = "bilbulGeoMateri";
+  let daftar = JSON.parse(localStorage.getItem(KUNCI) || "[]");
+
+  const form = document.getElementById("formMateri");
+  const daftarMateri = document.getElementById("daftarMateri");
+  const tombolBatal = document.getElementById("tombolBatal");
+
+  function simpanData() {
+    localStorage.setItem(KUNCI, JSON.stringify(daftar));
+  }
+
+  function tampilkanMateri() {
+    document.getElementById("jumlahMateri").textContent =
+      daftar.length + " Materi";
+
+    daftarMateri.innerHTML = "";
+
+    if (daftar.length === 0) {
+      daftarMateri.innerHTML = `
+        <p class="text-center text-slate-400 py-8">
+          Belum ada materi. Silakan tambahkan materi baru.
+        </p>`;
+      return;
+    }
+
+    daftar.forEach((materi) => {
+      const kartu = document.createElement("article");
+      kartu.className =
+        "border border-slate-200 rounded-xl p-5 flex flex-col md:flex-row md:justify-between gap-4";
+
+      const informasi = document.createElement("div");
+
+      const judul = document.createElement("h3");
+      judul.className = "font-bold text-indigo-950";
+      judul.textContent = materi.judul;
+
+      const kelompok = document.createElement("p");
+      kelompok.className = "text-xs text-indigo-600 mt-1";
+      kelompok.textContent = "Submateri " + materi.submateri;
+
+      const deskripsi = document.createElement("p");
+      deskripsi.className = "text-sm text-slate-500 mt-2";
+      deskripsi.textContent = materi.deskripsi;
+
+      informasi.append(judul, kelompok, deskripsi);
+
+      const tombol = document.createElement("div");
+      tombol.className = "flex gap-2";
+
+      const edit = document.createElement("button");
+      edit.type = "button";
+      edit.textContent = "Edit";
+      edit.className =
+        "bg-amber-100 text-amber-800 rounded-lg px-4 py-2 text-sm font-semibold";
+      edit.addEventListener("click", () => editMateri(materi.id));
+
+      const hapus = document.createElement("button");
+      hapus.type = "button";
+      hapus.textContent = "Hapus";
+      hapus.className =
+        "bg-red-100 text-red-700 rounded-lg px-4 py-2 text-sm font-semibold";
+      hapus.addEventListener("click", () => hapusMateri(materi.id));
+
+      tombol.append(edit, hapus);
+      kartu.append(informasi, tombol);
+      daftarMateri.appendChild(kartu);
+    });
+  }
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const id = document.getElementById("materiId").value;
+
+    const data = {
+      id: id || Date.now().toString(),
+      judul: document.getElementById("judul").value.trim(),
+      submateri: document.getElementById("submateri").value,
+      deskripsi: document.getElementById("deskripsi").value.trim(),
+      isi: document.getElementById("isi").value.trim()
+    };
+
+    if (id) {
+      const indeks = daftar.findIndex(item => item.id === id);
+      if (indeks !== -1) daftar[indeks] = data;
+    } else {
+      daftar.push(data);
+    }
+
+    simpanData();
+    tampilkanMateri();
+    resetForm();
+
+    alert(id ? "Materi berhasil diperbarui!" : "Materi berhasil ditambahkan!");
+  });
+
+  function editMateri(id) {
+    const materi = daftar.find(item => item.id === id);
+    if (!materi) return;
+
+    document.getElementById("materiId").value = materi.id;
+    document.getElementById("judul").value = materi.judul;
+    document.getElementById("submateri").value = materi.submateri;
+    document.getElementById("deskripsi").value = materi.deskripsi;
+    document.getElementById("isi").value = materi.isi;
+
+    document.getElementById("judulForm").textContent = "Edit Materi";
+    document.getElementById("tombolSimpan").textContent = "Perbarui Materi";
+    tombolBatal.hidden = false;
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function hapusMateri(id) {
+    if (!confirm("Yakin ingin menghapus materi ini?")) return;
+
+    daftar = daftar.filter(item => item.id !== id);
+    simpanData();
+    tampilkanMateri();
+  }
+
+  function resetForm() {
+    form.reset();
+    document.getElementById("materiId").value = "";
+    document.getElementById("judulForm").textContent = "Tambah Materi Baru";
+    document.getElementById("tombolSimpan").textContent = "Simpan Materi";
+    tombolBatal.hidden = true;
+  }
+
+  tombolBatal.addEventListener("click", resetForm);
+
+  tampilkanMateri();
+</script>
+
+</body>
+</html>
+

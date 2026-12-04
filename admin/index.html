@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Guru | BilBul Geo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    section[id] { scroll-margin-top: 24px; }
+  </style>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+  <aside class="hidden md:flex fixed inset-y-0 left-0 w-64 bg-indigo-950 text-white flex-col p-6">
+    <div class="mb-10">
+      <h1 class="text-2xl font-bold">BilBul Geo</h1>
+      <p class="text-sm text-indigo-300 mt-1">Panel Guru</p>
+    </div>
+
+    <nav class="space-y-2 flex-1">
+      <a href="index.html" class="block bg-indigo-800 rounded-xl px-4 py-3 font-semibold">
+        🏠 Dashboard
+      </a>
+      <a href="#siswa" class="block hover:bg-indigo-900 rounded-xl px-4 py-3">
+        👩‍🎓 Data Siswa
+      </a>
+      <a href="#materi" class="block hover:bg-indigo-900 rounded-xl px-4 py-3">
+        📚 Kelola Materi
+      </a>
+      <a href="kelola-soal.html" class="block hover:bg-indigo-900 rounded-xl px-4 py-3">
+        ✏️ Kelola Soal
+      </a>
+      <a href="hasil-belajar.html" class="block hover:bg-indigo-900 rounded-xl px-4 py-3">
+        📊 Hasil Belajar
+      </a>
+    </nav>
+
+    <a href="../login.html" class="text-sm text-indigo-200 hover:text-white">
+      ← Keluar ke Halaman Login
+    </a>
+  </aside>
+
+  <main class="md:ml-64 min-h-screen">
+
+    <header class="bg-white border-b border-slate-200 px-6 md:px-9 py-5">
+      <div class="flex flex-wrap justify-between items-center gap-3">
+        <div>
+          <p class="text-sm text-slate-500">Panel Pengelolaan Pembelajaran</p>
+          <h2 class="text-2xl font-bold mt-1">Dashboard Guru</h2>
+        </div>
+        <div class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-xl text-sm font-semibold">
+          👩‍🏫 Administrator
+        </div>
+      </div>
+    </header>
+
+    <div class="p-6 md:p-9">
+
+      <section class="bg-indigo-700 text-white rounded-2xl p-7 mb-8">
+        <h3 class="text-2xl font-bold">Selamat Datang, Guru! 👋</h3>
+        <p class="text-indigo-100 mt-2 max-w-2xl">
+          Kelola materi pembelajaran, soal, data siswa, dan pantau
+          perkembangan belajar pada materi Bilangan Bulat.
+        </p>
+      </section>
+
+      <section class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-9">
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <p class="text-sm text-slate-500">Total Siswa</p>
+          <p class="text-3xl font-bold text-indigo-700 mt-3">—</p>
+          <p class="text-xs text-slate-400 mt-2">Menunggu koneksi database</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <p class="text-sm text-slate-500">Materi Pembelajaran</p>
+          <p class="text-3xl font-bold text-indigo-700 mt-3">9</p>
+          <p class="text-xs text-slate-400 mt-2">Target submateri</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <p class="text-sm text-slate-500">Tahapan Latihan</p>
+          <p class="text-3xl font-bold text-indigo-700 mt-3">4</p>
+          <p class="text-xs text-slate-400 mt-2">Latihan bertahap</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+          <p class="text-sm text-slate-500">Kuis Akhir</p>
+          <p class="text-3xl font-bold text-indigo-700 mt-3">10</p>
+          <p class="text-xs text-slate-400 mt-2">Target soal awal</p>
+        </div>
+
+      </section>
+
+      <section class="mb-9">
+        <h3 class="text-lg font-bold mb-5">Menu Pengelolaan</h3>
+
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+          <a href="#siswa" class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <div class="text-3xl mb-4">👩‍🎓</div>
+            <h4 class="font-bold">Data Siswa</h4>
+            <p class="text-sm text-slate-500 mt-2">Melihat dan mengelola akun siswa.</p>
+            <p class="text-indigo-700 text-sm font-semibold mt-5">Buka menu →</p>
+          </a>
+
+          <a href="#materi" class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <div class="text-3xl mb-4">📚</div>
+            <h4 class="font-bold">Kelola Materi</h4>
+            <p class="text-sm text-slate-500 mt-2">Mengatur konten materi pembelajaran.</p>
+            <p class="text-indigo-700 text-sm font-semibold mt-5">Buka menu →</p>
+          </a>
+
+          <a href="kelola-soal.html" class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <div class="text-3xl mb-4">✏️</div>
+            <h4 class="font-bold">Kelola Soal</h4>
+            <p class="text-sm text-slate-500 mt-2">Menambah, mengedit, dan menghapus soal.</p>
+            <p class="text-indigo-700 text-sm font-semibold mt-5">Buka menu →</p>
+          </a>
+
+          <a href="hasil-belajar.html" class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition">
+            <div class="text-3xl mb-4">📊</div>
+            <h4 class="font-bold">Hasil Belajar</h4>
+            <p class="text-sm text-slate-500 mt-2">Memantau hasil belajar siswa.</p>
+            <p class="text-indigo-700 text-sm font-semibold mt-5">Buka menu →</p>
+          </a>
+
+        </div>
+      </section>
+
+      <section id="siswa" class="bg-white rounded-2xl p-6 shadow-sm mb-6">
+        <h3 class="font-bold text-lg">👩‍🎓 Data Siswa</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Daftar akun dan identitas siswa akan ditampilkan di sini
+          setelah database Supabase terhubung.
+        </p>
+      </section>
+
+      <section id="materi" class="bg-white rounded-2xl p-6 shadow-sm mb-6">
+        <h3 class="font-bold text-lg">📚 Kelola Materi</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Guru nantinya dapat menambah, mengubah, dan menghapus
+          konten materi pembelajaran Bilangan Bulat.
+        </p>
+      </section>
+
+      <section id="soal" class="bg-white rounded-2xl p-6 shadow-sm mb-6">
+        <h3 class="font-bold text-lg">✏️ Kelola Soal</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Pengelolaan bank soal tersedia melalui halaman Kelola Soal.
+        </p>
+        <a href="kelola-soal.html" class="inline-block mt-4 text-sm font-semibold text-indigo-700 hover:underline">
+          Buka halaman Kelola Soal →
+        </a>
+      </section>
+
+      <section id="hasil" class="bg-white rounded-2xl p-6 shadow-sm mb-6">
+        <h3 class="font-bold text-lg">📊 Hasil Belajar</h3>
+        <p class="text-sm text-slate-500 mt-2">
+          Rekap tes awal, latihan, dan kuis akhir akan ditampilkan
+          setelah sistem penyimpanan hasil belajar terhubung.
+        </p>
+        <p class="text-xs text-amber-600 mt-3">
+          Fitur rekap nilai belum terhubung ke database.
+        </p>
+      </section>
+
+      <footer class="text-center text-xs text-slate-400 py-6">
+        BilBul Geo — Media Pembelajaran Matematika Bilangan Bulat
+      </footer>
+
+    </div>
+  </main>
+
+</body>
+</html>
+

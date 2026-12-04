@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Belajar | BilBul Geo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+  <!-- HEADER -->
+  <header class="bg-indigo-950 text-white px-6 py-6">
+    <div class="max-w-6xl mx-auto">
+      <a href="index.html"
+        class="text-sm text-indigo-200 hover:text-white">
+        ← Kembali ke Dashboard Guru
+      </a>
+
+      <h1 class="text-2xl font-bold mt-4">
+        Hasil Belajar Siswa
+      </h1>
+
+      <p class="text-indigo-200 text-sm mt-2">
+        Rekap perkembangan pembelajaran Bilangan Bulat.
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6">
+
+    <!-- INFORMASI -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm mb-6">
+      <h2 class="font-bold text-lg">
+        📊 Ringkasan Hasil Belajar
+      </h2>
+
+      <p class="text-sm text-slate-500 mt-2">
+        Guru dapat memantau hasil tes awal, latihan, dan kuis akhir
+        siswa setelah sistem database Supabase terhubung.
+      </p>
+    </section>
+
+    <!-- RINGKASAN NILAI -->
+    <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Total Siswa</p>
+        <p class="text-3xl font-bold text-indigo-700 mt-3">—</p>
+        <p class="text-xs text-slate-400 mt-2">Belum tersedia</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Rata-rata Tes Awal</p>
+        <p class="text-3xl font-bold text-indigo-700 mt-3">—</p>
+        <p class="text-xs text-slate-400 mt-2">Menunggu data nilai</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Rata-rata Latihan</p>
+        <p class="text-3xl font-bold text-indigo-700 mt-3">—</p>
+        <p class="text-xs text-slate-400 mt-2">Menunggu data nilai</p>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm">
+        <p class="text-sm text-slate-500">Rata-rata Kuis Akhir</p>
+        <p class="text-3xl font-bold text-indigo-700 mt-3">—</p>
+        <p class="text-xs text-slate-400 mt-2">Menunggu data nilai</p>
+      </div>
+
+    </section>
+
+    <!-- FILTER -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm mb-6">
+
+      <h2 class="font-bold text-lg mb-4">
+        Filter Hasil Belajar
+      </h2>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+
+        <div>
+          <label class="block text-sm font-medium mb-2">
+            Tahapan Evaluasi
+          </label>
+
+          <select id="filterTahap"
+            class="w-full border border-slate-200 rounded-xl p-3 bg-white">
+            <option value="semua">Semua Tahapan</option>
+            <option value="tes-awal">Tes Awal</option>
+            <option value="latihan">Latihan</option>
+            <option value="kuis-akhir">Kuis Akhir</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-2">
+            Pencarian Nama Siswa
+          </label>
+
+          <input id="cariSiswa"
+            type="text"
+            placeholder="Masukkan nama siswa..."
+            class="w-full border border-slate-200 rounded-xl p-3">
+        </div>
+
+      </div>
+
+      <p class="text-xs text-slate-400 mt-3">
+        Filter akan berfungsi setelah data siswa tersedia.
+      </p>
+
+    </section>
+
+    <!-- TABEL -->
+    <section class="bg-white rounded-2xl p-6 shadow-sm">
+
+      <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+        <div>
+          <h2 class="font-bold text-lg">
+            Rekap Nilai Siswa
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Hasil evaluasi pembelajaran Bilangan Bulat.
+          </p>
+        </div>
+
+        <span class="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-xl text-sm">
+          Belum ada data
+        </span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+
+          <thead class="bg-slate-100 text-slate-600">
+            <tr>
+              <th class="p-4">No.</th>
+              <th class="p-4">Nama Siswa</th>
+              <th class="p-4">Tes Awal</th>
+              <th class="p-4">Latihan</th>
+              <th class="p-4">Kuis Akhir</th>
+              <th class="p-4">Keterangan</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td colspan="6"
+                class="p-10 text-center text-slate-400">
+                Belum ada hasil belajar siswa.
+                <br>
+                Data akan muncul setelah Supabase terhubung
+                dan siswa menyelesaikan evaluasi.
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      </div>
+
+    </section>
+
+    <footer class="text-center text-xs text-slate-400 py-8">
+      BilBul Geo — Media Pembelajaran Matematika Bilangan Bulat
+    </footer>
+
+  </main>
+
+</body>
+</html>
+

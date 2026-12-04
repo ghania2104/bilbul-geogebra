@@ -10,160 +10,140 @@
 
 <body class="min-h-screen bg-slate-50 text-slate-800">
 
-    <header class="bg-white border-b p-4">
-        <div class="max-w-5xl mx-auto flex justify-between items-center">
-            <h1 class="font-bold text-blue-600">BilBulGeo</h1>
+    <!-- HEADER -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-5xl mx-auto px-5 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="font-bold text-xl text-indigo-700">BilBulGeo</h1>
+                <p class="text-xs text-slate-400">Belajar Matematika Lebih Interaktif</p>
+            </div>
+
             <a href="index.html"
-               class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm">
-                Kembali ke Materi
+               class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-sm font-semibold">
+                ← Kembali
             </a>
         </div>
     </header>
 
-    <main class="max-w-5xl mx-auto p-6">
+    <main class="max-w-5xl mx-auto px-5 py-10">
 
-        <div class="mb-8">
-            <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs">
+        <!-- IDENTITAS MATERI -->
+        <section class="mb-8">
+            <span id="labelSubmateri"
+                  class="inline-block bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full text-xs font-bold">
                 Materi Pembelajaran
             </span>
 
-            <h2 class="text-3xl font-bold mt-4">
-                Mengenal Bilangan Bulat
+            <h2 id="judulMateri"
+                class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-5 leading-tight">
             </h2>
 
-            <p class="text-slate-500 mt-2">
-                Memahami pengertian, jenis, dan letak bilangan bulat pada garis bilangan.
+            <p class="text-sm text-slate-400 mt-3">
+                Bilangan Bulat · Kelas VII
             </p>
+        </section>
+
+        <!-- DESKRIPSI -->
+        <section class="bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-2xl p-6 md:p-8 mb-7">
+            <div class="flex gap-4 items-start">
+                <div class="text-3xl">📖</div>
+                <div>
+                    <h3 class="font-bold text-indigo-950 text-lg mb-2">
+                        Pengantar Materi
+                    </h3>
+
+                    <p id="deskripsiMateri"
+                       class="text-slate-600 leading-relaxed">
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ISI MATERI -->
+        <section class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 md:p-9 mb-8">
+
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-5 mb-6">
+                <div class="bg-indigo-100 text-indigo-700 rounded-xl p-3 text-xl">
+                    📚
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-xl text-slate-900">
+                        Materi Pembelajaran
+                    </h3>
+                    <p class="text-sm text-slate-400">
+                        Pelajari dan pahami materi berikut.
+                    </p>
+                </div>
+            </div>
+
+            <div id="isiMateri"
+                 class="text-slate-700 text-base leading-8 space-y-4">
+            </div>
+
+        </section>
+
+        <!-- GEOGEBRA -->
+        <section class="bg-indigo-950 text-white rounded-2xl p-6 md:p-8 mb-8">
+
+            <div class="text-center">
+                <span class="text-4xl">🧮</span>
+
+                <h3 class="text-2xl font-bold mt-4">
+                    Saatnya Bereksplorasi!
+                </h3>
+
+                <p class="text-indigo-200 mt-2 leading-relaxed">
+                    Pelajari konsep bilangan bulat melalui eksplorasi dan visualisasi interaktif.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 md:p-8 mt-7 text-slate-800 text-center">
+
+                <div class="text-4xl mb-3">📊</div>
+
+                <h4 class="font-bold text-lg">
+                    Area Eksplorasi GeoGebra
+                </h4>
+
+                <p class="text-sm text-slate-500 mt-2">
+                    Ruang visualisasi interaktif untuk membantu memahami konsep matematika.
+                </p>
+
+                <div class="w-full overflow-hidden rounded-xl border border-gray-200 bg-white mt-5">
+    <iframe
+        src="https://www.geogebra.org/graphing/atndfpwh?embed"
+        width="100%"
+        height="500"
+        allowfullscreen
+        style="border: 0;"
+        loading="lazy">
+    </iframe>
+</div>
+
+            </div>
+        </section>
+
+        <!-- TOMBOL KEMBALI -->
+        <div class="flex justify-center">
+            <a href="index.html"
+               class="bg-indigo-600 hover:bg-indigo-700 text-white px-7 py-3 rounded-xl font-semibold shadow-sm">
+                Kembali ke Daftar Materi
+            </a>
         </div>
 
-        <section class="bg-white border rounded-xl p-6 mb-6">
-            <h3 class="text-xl font-bold mb-3">
-                A. Pengertian Bilangan Bulat
-            </h3>
-
-            <p class="leading-relaxed text-slate-600">
-                Bilangan bulat adalah kumpulan bilangan yang terdiri atas
-                bilangan bulat negatif, nol, dan bilangan bulat positif.
-                Bilangan bulat tidak memiliki bagian pecahan atau desimal.
+        <div id="pesanTidakAda"
+             class="hidden bg-white border rounded-2xl p-8 text-center">
+            <div class="text-4xl mb-3">📚</div>
+            <h2 class="text-xl font-bold">Materi Tidak Ditemukan</h2>
+            <p class="text-slate-500 mt-2">
+                Materi mungkin telah dihapus oleh guru atau tautannya tidak valid.
             </p>
-
-            <div class="bg-blue-50 rounded-lg p-4 mt-5">
-                <p class="font-semibold text-blue-800 mb-2">
-                    Contoh bilangan bulat:
-                </p>
-                <p class="text-blue-700 text-lg font-bold">
-                    ..., -3, -2, -1, 0, 1, 2, 3, ...
-                </p>
-            </div>
-        </section>
-
-        <section class="bg-white border rounded-xl p-6 mb-6">
-            <h3 class="text-xl font-bold mb-3">
-                B. Jenis-Jenis Bilangan Bulat
-            </h3>
-
-            <div class="grid md:grid-cols-3 gap-4">
-                <div class="bg-red-50 p-4 rounded-lg">
-                    <h4 class="font-bold text-red-700">Bilangan Negatif</h4>
-                    <p class="text-slate-600 mt-2">
-                        Bilangan yang kurang dari nol.
-                    </p>
-                    <p class="font-bold mt-2">Contoh: -1, -2, -3</p>
-                </div>
-
-                <div class="bg-slate-100 p-4 rounded-lg">
-                    <h4 class="font-bold">Bilangan Nol</h4>
-                    <p class="text-slate-600 mt-2">
-                        Bilangan yang tidak positif dan tidak negatif.
-                    </p>
-                    <p class="font-bold mt-2">Contoh: 0</p>
-                </div>
-
-                <div class="bg-green-50 p-4 rounded-lg">
-                    <h4 class="font-bold text-green-700">Bilangan Positif</h4>
-                    <p class="text-slate-600 mt-2">
-                        Bilangan yang lebih dari nol.
-                    </p>
-                    <p class="font-bold mt-2">Contoh: 1, 2, 3</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="bg-white border rounded-xl p-6 mb-6">
-            <h3 class="text-xl font-bold mb-3">
-                C. Mengenal Garis Bilangan
-            </h3>
-
-            <p class="text-slate-600 leading-relaxed mb-4">
-                Garis bilangan merupakan garis yang digunakan untuk
-                menunjukkan letak suatu bilangan. Semakin ke kanan,
-                nilai bilangan semakin besar. Semakin ke kiri,
-                nilai bilangan semakin kecil.
-            </p>
-
-            <div class="bg-blue-50 border border-blue-100 rounded-xl p-5">
-                <p class="font-semibold text-blue-800 mb-4">
-                    Perhatikan ilustrasi garis bilangan berikut.
-                </p>
-
-                <div class="flex items-center justify-center gap-3 flex-wrap text-center">
-                    <span class="font-bold">-3</span>
-                    <span>←</span>
-                    <span class="font-bold">-2</span>
-                    <span>←</span>
-                    <span class="font-bold">-1</span>
-                    <span>←</span>
-                    <span class="font-bold text-blue-700">0</span>
-                    <span>→</span>
-                    <span class="font-bold">1</span>
-                    <span>→</span>
-                    <span class="font-bold">2</span>
-                    <span>→</span>
-                    <span class="font-bold">3</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="bg-white border rounded-xl p-6 mb-6">
-            <h3 class="text-xl font-bold mb-3">
-                D. Contoh Soal
-            </h3>
-
-            <p class="text-slate-700 font-medium">
-                Manakah bilangan yang nilainya lebih besar antara -2 dan 3?
-            </p>
-
-            <div class="bg-green-50 border border-green-200 rounded-lg p-4 mt-4">
-                <p class="font-bold text-green-700">Pembahasan:</p>
-                <p class="text-slate-600 mt-2">
-                    Pada garis bilangan, 3 terletak di sebelah kanan -2.
-                    Oleh karena itu, 3 memiliki nilai lebih besar daripada -2.
-                </p>
-                <p class="font-bold text-green-700 mt-2">
-                    Jadi, 3 lebih besar daripada -2.
-                </p>
-            </div>
-        </section>
-
-        <section class="bg-blue-600 text-white rounded-xl p-6 text-center">
-            <h3 class="text-xl font-bold">
-                Saatnya Bereksplorasi!
-            </h3>
-
-            <p class="mt-2 text-blue-100">
-                Pada bagian ini nantinya kamu dapat mengeksplorasi
-                letak bilangan bulat secara interaktif menggunakan GeoGebra.
-            </p>
-
-            <div class="bg-white/10 border border-white/20 rounded-lg p-5 mt-5">
-                <p class="font-semibold">
-                    Area Eksplorasi GeoGebra
-                </p>
-                <p class="text-sm text-blue-100 mt-2">
-                    Visualisasi interaktif akan ditambahkan pada tahap integrasi GeoGebra.
-                </p>
-            </div>
-        </section>
+            <a href="index.html"
+               class="inline-block bg-indigo-600 text-white px-5 py-3 rounded-xl mt-5">
+                Kembali ke Daftar Materi
+            </a>
+        </div>
 
     </main>
 
@@ -174,6 +154,82 @@
         </p>
     </footer>
 
+    <script>
+        const KUNCI = "bilbulGeoMateri";
+
+        const parameter = new URLSearchParams(window.location.search);
+        const idMateri = parameter.get("id");
+
+        const kontenMateri = document.getElementById("judulMateri").closest("main");
+        const pesanTidakAda = document.getElementById("pesanTidakAda");
+
+        function ambilDataMateri() {
+            try {
+                return JSON.parse(localStorage.getItem(KUNCI) || "[]");
+            } catch (error) {
+                console.error("Gagal membaca materi:", error);
+                return [];
+            }
+        }
+
+        function tampilkanIsiMateri() {
+            const daftar = ambilDataMateri();
+
+            const materi = daftar.find(
+                item => String(item.id) === String(idMateri)
+            );
+
+            if (!materi) {
+                document.getElementById("labelSubmateri").closest("section").classList.add("hidden");
+                document.getElementById("deskripsiMateri").closest("section").classList.add("hidden");
+                document.getElementById("isiMateri").closest("section").classList.add("hidden");
+                document.querySelector("main > section:nth-of-type(3)").classList.add("hidden");
+                document.querySelector("main > div.flex.justify-center").classList.add("hidden");
+
+                pesanTidakAda.classList.remove("hidden");
+                return;
+            }
+
+            document.title = materi.judul + " | BilBulGeo";
+
+            document.getElementById("labelSubmateri").textContent =
+                "Submateri " + materi.submateri;
+
+            document.getElementById("judulMateri").textContent =
+                materi.judul;
+
+            document.getElementById("deskripsiMateri").textContent =
+                materi.deskripsi;
+
+            const isi = document.getElementById("isiMateri");
+            isi.innerHTML = "";
+
+            // Pisahkan isi berdasarkan baris kosong agar lebih nyaman dibaca.
+            const paragraf = (materi.isi || "").split(/\n\s*\n/);
+
+            paragraf.forEach(teks => {
+                if (!teks.trim()) return;
+
+                const p = document.createElement("p");
+                p.textContent = teks.trim();
+                isi.appendChild(p);
+            });
+
+            if (!materi.isi || !materi.isi.trim()) {
+                isi.textContent = "Belum ada isi materi yang ditambahkan.";
+            }
+        }
+
+        tampilkanIsiMateri();
+
+        window.addEventListener("storage", function(event) {
+            if (event.key === KUNCI || event.key === null) {
+                tampilkanIsiMateri();
+            }
+        });
+    </script>
+
 </body>
 </html>
+
 
