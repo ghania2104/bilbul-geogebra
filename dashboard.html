@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Siswa | BilBul-GeoGebra</title>
+  <link href="./css/output.css" rel="stylesheet">
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+  <!-- MOBILE OVERLAY -->
+  <div id="overlay" onclick="toggleSidebar()"
+    class="fixed inset-0 z-40 hidden bg-black/40 md:hidden"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar"
+    class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-slate-200 bg-white transition-transform duration-300 md:translate-x-0">
+
+    <div class="flex h-16 items-center justify-between border-b px-5">
+      <div>
+        <h1 class="text-xl font-extrabold text-blue-700">BilBul<span class="text-emerald-500">Geo</span></h1>
+        <p class="text-[10px] font-semibold tracking-wider text-slate-400">MEDIA PEMBELAJARAN KELAS VII</p>
+      </div>
+      <button onclick="toggleSidebar()" class="text-xl text-slate-500 md:hidden">✕</button>
+    </div>
+
+    <nav class="flex-1 space-y-1 overflow-y-auto p-3">
+      <p class="mb-2 px-3 pt-3 text-xs font-bold uppercase tracking-wider text-slate-400">Menu Utama</p>
+
+      <a href="dashboard.html" class="flex items-center gap-3 rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white">
+        <span>⌂</span> Beranda
+      </a>
+
+      <a href="petunjuk.html" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-blue-50 hover:text-blue-700">
+        <span>ⓘ</span> Petunjuk
+      </a>
+
+      <p class="mb-2 px-3 pt-5 text-xs font-bold uppercase tracking-wider text-slate-400">Pembelajaran</p>
+
+      <a href="tes-awal.html" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-blue-50">
+        <span>📝</span> Tes Awal
+      </a>
+
+      <a href="materi/index.html" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-blue-50">
+        <span>📚</span> Materi
+      </a>
+
+      <a href="latihan.html" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-blue-50">
+        <span>✏️</span> Latihan
+      </a>
+
+      <a href="kuis.html" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-blue-50">
+        <span>🏆</span> Kuis Akhir
+      </a>
+
+      <a href="hasil.html" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-blue-50">
+        <span>📊</span> Hasil Belajar
+      </a>
+
+      <a href="pencapaian.html" class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-slate-600 hover:bg-blue-50">
+        <span>🎖️</span> Pencapaian
+      </a>
+    </nav>
+
+    <div class="border-t p-4">
+      <div class="mb-3 flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 font-bold text-blue-700">S</div>
+        <div>
+          <p class="text-sm font-bold">Siswa BilBul</p>
+          <p class="text-xs text-slate-400">Kelas VII</p>
+        </div>
+      </div>
+      <a href="login.html" class="block rounded-lg bg-red-50 px-3 py-2 text-center text-sm font-semibold text-red-600 hover:bg-red-100">
+        ↪ Keluar
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="min-h-screen md:ml-64">
+
+    <!-- TOPBAR -->
+    <header class="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur sm:px-6">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="rounded-lg border border-slate-200 px-3 py-2 text-slate-600 md:hidden">
+          ☰
+        </button>
+        <p class="text-sm font-medium text-slate-600">Selamat datang di Media Pembelajaran Interaktif!</p>
+      </div>
+      <div class="hidden text-xs text-slate-500 sm:block">BilBul-GeoGebra | Kelas VII</div>
+    </header>
+
+    <div class="space-y-6 p-4 sm:p-6 lg:p-8">
+
+      <!-- HERO -->
+      <section class="overflow-hidden rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-700 p-6 text-white shadow-lg sm:p-10">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="inline-block rounded-full border border-white/30 bg-white/15 px-4 py-1 text-xs font-semibold">
+            ⭐ Kelas VII SMP · Ruang Belajar Mandiri
+          </span>
+
+          <h2 class="mt-4 text-2xl font-extrabold sm:text-3xl lg:text-4xl">
+            OPERASI CAMPURAN BILANGAN BULAT
+          </h2>
+
+          <p class="mt-3 text-sm font-medium text-blue-100">"Kenali Bilangannya, Kuasai Operasinya!"</p>
+
+          <p class="mx-auto mt-5 max-w-xl text-sm leading-6 text-blue-50">
+            Selamat datang di ruang belajarmu! Mulai perjalananmu dari Tes Awal diagnostik,
+            pelajari materi terstruktur, dan buktikan kemampuanmu lewat latihan soal dan kuis akhir.
+          </p>
+
+          <a href="tes-awal.html" class="mt-6 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-blue-700 shadow transition hover:bg-blue-50">
+            ▶ Mulai Perjalanan Belajar
+          </a>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="text-sm text-slate-500">Tahapan Pembelajaran</p>
+          <p class="mt-2 text-2xl font-extrabold text-blue-700">8 Tahap</p>
+          <p class="mt-1 text-xs text-slate-400">Ikuti pembelajaran secara berurutan</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="text-sm text-slate-500">Progres Belajar</p>
+          <p class="mt-2 text-2xl font-extrabold text-emerald-600">0%</p>
+          <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+            <div class="h-full w-0 rounded-full bg-emerald-500"></div>
+          </div>
+          <p class="mt-1 text-xs text-slate-400">Progres akan tercatat setelah aktivitas terhubung</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:col-span-2 lg:col-span-1">
+          <p class="text-sm text-slate-500">Status Pembelajaran</p>
+          <p class="mt-2 text-2xl font-extrabold text-amber-500">Belum Dimulai</p>
+          <p class="mt-1 text-xs text-slate-400">Ayo mulai perjalanan belajarmu!</p>
+        </div>
+      </section>
+
+      <!-- LEARNING JOURNEY -->
+      <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+        <div class="mb-5">
+          <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">🧭 Jalur Belajar Terarah</span>
+          <h3 class="mt-3 text-xl font-extrabold text-slate-800">Petualangan Bilangan Bulat</h3>
+          <p class="mt-1 text-sm text-slate-500">Ikuti langkah belajar secara berurutan dari Tes Awal hingga Hasil Belajar.</p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+
+          <!-- TAHAP 1 -->
+          <a href="tes-awal.html" class="group rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 font-bold text-blue-700">1</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">Belum dimulai</span>
+            </div>
+            <h4 class="mt-4 font-bold">Tes Awal (Diagnostik)</h4>
+            <p class="mt-2 text-xs leading-5 text-slate-500">Ukur pemahaman awal sebelum memulai materi pembelajaran.</p>
+            <p class="mt-4 text-xs font-bold text-blue-600">Buka Tahap →</p>
+          </a>
+
+          <!-- TAHAP 2 -->
+          <a href="materi/index.html" class="group rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 font-bold text-blue-700">2</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">Belum dimulai</span>
+            </div>
+            <h4 class="mt-4 font-bold">Materi Pembelajaran</h4>
+            <p class="mt-2 text-xs leading-5 text-slate-500">Pelajari materi bilangan bulat yang disusun secara bertahap.</p>
+            <p class="mt-4 text-xs font-bold text-blue-600">Buka Tahap →</p>
+          </a>
+
+          <!-- TAHAP 3 -->
+          <a href="latihan.html" class="group rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 font-bold text-blue-700">3</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">Belum dimulai</span>
+            </div>
+            <h4 class="mt-4 font-bold">Latihan 1: Konsep & Garis Bilangan</h4>
+            <p class="mt-2 text-xs leading-5 text-slate-500">Uji pemahaman dasar tentang konsep dan perbandingan bilangan bulat.</p>
+            <p class="mt-4 text-xs font-bold text-blue-600">Buka Tahap →</p>
+          </a>
+
+          <!-- TAHAP 4 -->
+          <a href="latihan.html" class="group rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 font-bold text-blue-700">4</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">Belum dimulai</span>
+            </div>
+            <h4 class="mt-4 font-bold">Latihan 2: Penjumlahan & Pengurangan</h4>
+            <p class="mt-2 text-xs leading-5 text-slate-500">Latihan menghitung penjumlahan dan pengurangan bilangan bulat.</p>
+            <p class="mt-4 text-xs font-bold text-blue-600">Buka Tahap →</p>
+          </a>
+
+          <!-- TAHAP 5 -->
+          <a href="latihan.html" class="group rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 font-bold text-blue-700">5</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">Belum dimulai</span>
+            </div>
+            <h4 class="mt-4 font-bold">Latihan 3: Perkalian & Pembagian</h4>
+            <p class="mt-2 text-xs leading-5 text-slate-500">Latihan memahami operasi perkalian dan pembagian bilangan bulat.</p>
+            <p class="mt-4 text-xs font-bold text-blue-600">Buka Tahap →</p>
+          </a>
+
+          <!-- TAHAP 6 -->
+          <a href="latihan.html" class="group rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 font-bold text-blue-700">6</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">Belum dimulai</span>
+            </div>
+            <h4 class="mt-4 font-bold">Latihan 4: Operasi Hitung Campuran</h4>
+            <p class="mt-2 text-xs leading-5 text-slate-500">Latihan tantangan kombinasi operasi hitung bilangan bulat.</p>
+            <p class="mt-4 text-xs font-bold text-blue-600">Buka Tahap →</p>
+          </a>
+
+          <!-- TAHAP 7 -->
+          <a href="kuis.html" class="group rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 font-bold text-blue-700">7</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">Belum dimulai</span>
+            </div>
+            <h4 class="mt-4 font-bold">Kuis Akhir Evaluasi</h4>
+            <p class="mt-2 text-xs leading-5 text-slate-500">Ujian evaluasi akhir untuk mengukur pemahaman setelah belajar.</p>
+            <p class="mt-4 text-xs font-bold text-blue-600">Buka Tahap →</p>
+          </a>
+
+          <!-- TAHAP 8 -->
+          <a href="hasil.html" class="group rounded-xl border border-slate-200 p-4 transition hover:border-blue-400 hover:shadow-md">
+            <div class="flex items-center justify-between">
+              <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-100 font-bold text-blue-700">8</span>
+              <span class="rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold text-slate-500">Belum dimulai</span>
+            </div>
+            <h4 class="mt-4 font-bold">Hasil Belajar & Lencana</h4>
+            <p class="mt-2 text-xs leading-5 text-slate-500">Lihat hasil belajar dan pencapaian setelah menyelesaikan pembelajaran.</p>
+            <p class="mt-4 text-xs font-bold text-blue-600">Buka Tahap →</p>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- TIPS -->
+      <section class="flex gap-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-amber-400 text-xl text-white">💡</div>
+        <div>
+          <h4 class="font-bold text-amber-900">Tips Sukses Belajar Operasi Campuran</h4>
+          <p class="mt-1 text-sm leading-6 text-amber-800">
+            Ingat selalu aturan KABATAKU: kerjakan tanda kurung dahulu, lalu perkalian atau pembagian dari kiri ke kanan, terakhir penjumlahan atau pengurangan.
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 bg-white px-4 py-5 text-center text-xs text-slate-400">
+      © 2026 BilBul-GeoGebra | Media Pembelajaran Matematika Berbasis Web untuk Siswa SMP
+    </footer>
+
+  </main>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("-translate-x-full");
+      document.getElementById("overlay").classList.toggle("hidden");
+    }
+  </script>
+
+</body>
+</html>
+
